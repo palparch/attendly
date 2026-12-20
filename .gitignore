@@ -1,3 +1,4 @@
 images/
+application/__pycache__/
 __pycache__/
-
+attendly_facedet_codebase/images/
