@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Quicksand&display=swap");
+body {
+  font-family: 'Quicksand', sans-serif;
+  margin: 0;
+  color: #000;
+}
+
+header {
+  background-image: url("images/service-g7b8396aa1_1280(2).jpg");
+  padding-bottom: 5rem;
+  background-size: cover;
+}
+
+header:after {
+  content: '';
+  background-color: rgba(0, 0, 0, 0.5);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.intro {
+  margin: auto;
+  text-align: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.intro h1, .intro h2, .intro h3 {
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  font-size: 6em;
+}
+
+.intro p {
+  margin-top: calc(-2em + 4vw);
+  color: #fff;
+  font-size: calc(1em + 2vw);
+}
+
+nav {
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+nav a {
+  padding: 0.5rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1em;
+}
+
+.features div {
+  display: inline-grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 3fr));
+  font-size: 2vw;
+}
+
+@media (min-width: 32em) {
+  .features div:nth-child(odd) .image {
+    order: 2;
+  }
+}
+
+.features .text {
+  padding-inline: 1rem;
+  width: 100%;
+}
+
+.features .image {
+  width: 100%;
+  display: block;
+}
+
+footer {
+  background-color: #181D31;
+  color: #fff;
+  padding: 3rem;
+  display: flex;
+  justify-content: center;
+  font-size: calc(1em + 0.7vw);
+}
+
+footer div {
+  margin-inline: 1rem;
+  display: block;
+}
+
+footer form {
+  display: inline-block;
+}
+
+/*
+	======
+	General styles
+	======
+*/
+.sticky {
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+input[type=text] {
+  padding: 0.5rem 0.6rem;
+  width: 20vw;
+}
+
+button {
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.2rem;
+  border: none;
+  background-color: #ccc;
+  color: #000;
+}
+
+button:hover {
+  background-color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 40em) {
+  .intro {
+    padding: 1rem;
+    padding-top: 3rem;
+  }
+  .intro h1, .intro h2, .intro h3 {
+    font-size: 3em;
+  }
+  .intro p {
+    margin-top: -2rem;
+    font-size: 1.4em;
+  }
+  .features {
+    font-size: 0.8em;
+  }
+}
+
+
+.webcam-container {
+    text-align: center;
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.webcam-container video {
+    width: 500px;
+    max-width: 100%;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+.webcam-container button {
+    padding: 12px 25px;
+    margin: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+

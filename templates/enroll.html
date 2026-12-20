@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Enroll Student - {{ name }}</h2>
+    <form action="/enroll" method="post" enctype="multipart/form-data">
+      <input type="text" name="student_id" placeholder="Student ID" required />
+      <input type="text" name="name" placeholder="Name" required />
+      <input type="file" name="photo" accept="image/*" required />
+      <button type="submit">Enroll</button>
+    </form>
+  </body>
+</html>

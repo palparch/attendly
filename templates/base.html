@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PWP</title>
+	<script src="https://kit.fontawesome.com/9fb6d41115.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" type="text/css" href="../static/styles/index.css">
+</head>
+<body>
+	<header>
+		<nav id="navbar">
+			<a href="#" class="a">Home</a>
+			<a href="#" class="b">About</a>
+			<a href="#" class="c">Contact</a>
+		</nav>
+		<div class="intro">
+			<h1 id="heading">{{ name }}</h1>
+			<p>We repair Laptops, Tablets, Desktops and more.</p>
+		</div>
+	</header>
+	
+
+	<main>
+		{% block content %}{% endblock %}
+	</main>
+
+
+	<footer>
+		<div>
+			<p>
+				<i class="fas fa-phone-alt"></i>
+				<a href="#">
+					+91 1122 334 344
+				</a>
+			</p>
+			<p>
+				<i class="fab fa-whatsapp"></i>
+				<a href="#">
+					+91 1112 223 344
+				</a>
+			</p>
+			<p>
+				<i class="fab fa-facebook"></i>
+				<a href="#">
+					@sat
+				</a>
+			</p>
+			<p>
+				<i class="fas fa-envelope"></i>
+				<a href="mailto:example@sat.com">
+					example@sat.com
+				</a>
+			</p>
+		</div>
+		<div>
+			<p>Sign up for our newsletter</p>
+			<form>
+				<input type="text">
+				<button>Signup</button>
+			</form>
+		</div>
+	</footer>
+</body>
+<script src="scripts.js"></script>
+</html>
