@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+from attendance import mark_attendance
 import json
 import os
 import cv2
@@ -42,36 +43,51 @@ def scan():
 	return render_template("scan.html", name="Attendly")
 
 
+
 @app.route("/enroll", methods=["GET", "POST"])
 def enroll():
-	if request.method == "GET":
-		return render_template("enroll.html", name="Attendly")	  
+    if request.method == "GET":
+        return render_template("enroll.html", name="Attendly")
 
-	student_id = request.form["student_id"]
-	name = request.form["name"]
-	save_path = f"captured_photos/{student_id}.png"
-	request.files["photo"].save(save_path)
+    name = request.form["name"]
 
-	emb = get_embedding(save_path)
-	if emb is None:
-		return "No clear face found.", 400
+    if os.path.exists(EMB_FILE):
+        df = pd.read_csv(EMB_FILE)
 
-	if os.path.exists(EMB_FILE):
-		df = pd.read_csv(EMB_FILE)
-		# Remove any old row for this student so IDs stay unique
-		df = df[df["student_id"].astype(str) != str(student_id)]
-	else:
-		df = pd.DataFrame(columns=["student_id", "name", "embedding"])
+        # Check if username already exists
+        if name in df["name"].values:
+            return "Username already exists. Choose another one.", 400
 
-	new_row = {
-		"student_id": student_id,
-		"name": name,
-		"embedding": json.dumps(emb.tolist()),
-	}
-	df = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
-	df.to_csv(EMB_FILE, index=False)
+        # Generate next student ID
+        if len(df) > 0:
+            student_id = int(df["student_id"].max()) + 1
+        else:
+            student_id = 1
 
-	return f"Enrolled {name}!"
+    else:
+        df = pd.DataFrame(columns=["student_id", "name", "embedding"])
+        student_id = 1
+
+    save_path = f"captured_photos/{student_id}.png"
+    request.files["photo"].save(save_path)
+
+    emb = get_embedding(save_path)
+
+    if emb is None:
+        return "No clear face found.", 400
+
+    new_row = {
+        "student_id": student_id,
+        "name": name,
+        "embedding": json.dumps(emb.tolist()),
+    }
+
+    df = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
+    df.to_csv(EMB_FILE, index=False)
+
+    return f"Enrolled {name}! Student ID: {student_id}"
+
+
 
 
 @app.route("/save-photo", methods=["POST"])
@@ -112,8 +128,9 @@ def save_photo():
 		print(f"Match: {best_name} ({best_id}) - score {best_score:.3f}")
 	else:
 		print(f"No match - best score {best_score:.3f}")
+	mark_attendance(best_name)
 
-	return "Photo checked!"
+	return f"Match: {best_name} ({best_id}) - score {best_score:.3f}"
 
 
 if __name__ == "__main__":

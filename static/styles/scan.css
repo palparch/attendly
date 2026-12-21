@@ -1,0 +1,30 @@
+body {
+	background: #f4f4f4;
+}
+
+.webcam-container {
+    text-align: center;
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.webcam-container video {
+    width: 500px;
+    max-width: 100%;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+.webcam-container button {
+    padding: 12px 25px;
+    margin: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+

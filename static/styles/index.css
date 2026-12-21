@@ -1,4 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Quicksand&display=swap");
+.pacifico-regular {
+  font-family: "Pacifico", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
 body {
   font-family: 'Quicksand', sans-serif;
   margin: 0;
@@ -6,7 +13,8 @@ body {
 }
 
 header {
-  background-image: url("images/service-g7b8396aa1_1280(2).jpg");
+  background: #181D31;
+  background: linear-gradient(90deg, rgba(24, 29, 49, 1) 35%, rgba(0, 123, 255, 1) 100%);
   padding-bottom: 5rem;
   background-size: cover;
 }
@@ -40,17 +48,24 @@ header:after {
 }
 
 nav {
-  padding: 1rem;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    gap: 1rem;
 }
 
 nav a {
-  padding: 0.5rem 1rem;
-  color: #fff;
-  text-decoration: none;
-  font-size: 1.1em;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+nav .a {
+    margin-right: auto;
 }
 
 .features div {
@@ -67,7 +82,8 @@ nav a {
 }
 
 .features .text {
-  padding-inline: 1rem;
+  /*padding-inline: 1rem;*/
+  margin: 0 2rem;
   width: 100%;
 }
 
@@ -151,32 +167,5 @@ img {
   .features {
     font-size: 0.8em;
   }
-}
-
-
-.webcam-container {
-    text-align: center;
-    font-family: Arial;
-    background: #f4f4f4;
-    padding: 30px;
-    border-radius: 10px;
-}
-
-.webcam-container video {
-    width: 500px;
-    max-width: 100%;
-    border: 2px solid black;
-    border-radius: 8px;
-}
-
-.webcam-container button {
-    padding: 12px 25px;
-    margin: 15px;
-    background: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
 }
 

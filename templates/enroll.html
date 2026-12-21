@@ -1,9 +1,19 @@
 <!doctype html>
 <html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PWP</title>
+    <script src="https://kit.fontawesome.com/9fb6d41115.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" type="text/css" href="../static/styles/index.css">
+	<link rel="stylesheet" type="text/css" href="../static/styles/enroll.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
   <body>
     <h2>Enroll Student - {{ name }}</h2>
     <form action="/enroll" method="post" enctype="multipart/form-data">
-      <input type="text" name="student_id" placeholder="Student ID" required />
       <input type="text" name="name" placeholder="Name" required />
       <input type="file" name="photo" accept="image/*" required />
       <button type="submit">Enroll</button>
